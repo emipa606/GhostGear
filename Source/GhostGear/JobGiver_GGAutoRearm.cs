@@ -36,7 +36,7 @@ public class JobGiver_GGAutoRearm : ThinkNode_JobGiver
         }
 
         var podsMax = ((GhostGearApparel)GG).CaltropsMax;
-        var podsFuel = (GG as GhostGearApparel).CaltropsUses;
+        var podsFuel = (GG as GhostGearApparel)!.CaltropsUses;
         var podsItem = DefDatabase<ThingDef>.GetNamed("GGCaltropsPod");
         if (podsMax <= 0 || podsFuel >= podsMax || podsFuel * 100 / podsMax >= 100)
         {
@@ -47,7 +47,7 @@ public class JobGiver_GGAutoRearm : ThinkNode_JobGiver
         return targ != null ? new Job(jobdef, targ) : null;
     }
 
-    private void FindBestRearm(Pawn p, ThingDef podsItem, int podsMax, int podsFuel, out Thing targ)
+    private static void FindBestRearm(Pawn p, ThingDef podsItem, int podsMax, int podsFuel, out Thing targ)
     {
         targ = null;
         if (p?.Map == null)

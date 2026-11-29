@@ -4,7 +4,7 @@ using Verse;
 
 namespace GhostGear;
 
-public class GHInjury
+public static class GHInjury
 {
     private static readonly BodyPartDef insectHead = DefDatabase<BodyPartDef>.GetNamedSilentFail("InsectHead");
     private static readonly BodyPartDef bodyDef = DefDatabase<BodyPartDef>.GetNamedSilentFail("Body");

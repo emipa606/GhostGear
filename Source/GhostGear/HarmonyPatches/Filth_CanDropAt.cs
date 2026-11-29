@@ -5,7 +5,7 @@ using Verse;
 namespace GhostGear;
 
 [HarmonyPatch(typeof(Filth), nameof(Filth.CanDropAt))]
-public class Filth_CanDropAt
+public static class Filth_CanDropAt
 {
     public static void Postfix(ref Filth __instance, ref bool __result, ref IntVec3 c, ref Map map)
     {

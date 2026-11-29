@@ -90,7 +90,7 @@ public class JobDriver_GGGrappleHook : JobDriver_Wait
             .PlaySustainerOrSound(SoundDefOf.Interact_Tend);
     }
 
-    private bool isWearingHook(Pawn localPawn, Thing hook)
+    private static bool isWearingHook(Pawn localPawn, Thing hook)
     {
         if (Find.TickManager.TicksGame % 5 != 0)
         {
@@ -157,7 +157,7 @@ public class JobDriver_GGGrappleHook : JobDriver_Wait
         GHInjury.DoGHRelatedInjury(localPawn, false);
     }
 
-    private Rot4 GetRotation(Pawn user, IntVec3 destcell)
+    private static Rot4 GetRotation(Pawn user, IntVec3 destcell)
     {
         var facing = Rot4.North;
         if (destcell.x > user.Position.x)
@@ -246,14 +246,12 @@ public class JobDriver_GGGrappleHook : JobDriver_Wait
             var thingList = c.GetThingList(Map);
             foreach (var thing in thingList)
             {
-                if (pawn.story == null || !pawn.WorkTagIsDisabled(WorkTags.Violent))
+                if ((pawn.story == null || !pawn.WorkTagIsDisabled(WorkTags.Violent)) &&
+                    thing is Pawn { Downed: false } target && pawn.HostileTo(target))
                 {
-                    if (thing is Pawn { Downed: false } target && pawn.HostileTo(target))
-                    {
-                        pawn.meleeVerbs.TryMeleeAttack(target);
-                        collideWithPawns = true;
-                        return;
-                    }
+                    pawn.meleeVerbs.TryMeleeAttack(target);
+                    collideWithPawns = true;
+                    return;
                 }
 
                 if (!pawn.RaceProps.ToolUser || pawn.Faction != Faction.OfPlayer ||

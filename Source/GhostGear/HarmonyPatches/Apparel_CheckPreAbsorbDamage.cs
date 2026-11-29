@@ -5,7 +5,7 @@ using Verse;
 namespace GhostGear;
 
 [HarmonyPatch(typeof(Apparel), nameof(Apparel.CheckPreAbsorbDamage))]
-public class Apparel_CheckPreAbsorbDamage
+public static class Apparel_CheckPreAbsorbDamage
 {
     public static void Postfix(ref Apparel __instance, ref bool __result, DamageInfo dinfo)
     {

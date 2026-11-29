@@ -6,10 +6,9 @@ using Verse;
 namespace GhostGear;
 
 [HarmonyPatch(typeof(StunHandler), nameof(StunHandler.Notify_DamageApplied), typeof(DamageInfo))]
-public class StunHandler_Notify_DamageApplied
+public static class StunHandler_Notify_DamageApplied
 {
-    [HarmonyPostfix]
-    public static void PostFix(ref StunHandler __instance, ref int ___stunTicksLeft, DamageInfo dinfo)
+    public static void Postfix(ref StunHandler __instance, ref int ___stunTicksLeft, DamageInfo dinfo)
     {
         var pawn = __instance.parent as Pawn;
         if (pawn != null && (pawn.Downed || pawn.Dead))

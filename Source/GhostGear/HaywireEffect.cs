@@ -6,7 +6,7 @@ using Verse;
 
 namespace GhostGear;
 
-public class HaywireEffect
+public static class HaywireEffect
 {
     public static void MakeHaywireOverlay(Thing HaywiredThing)
     {
@@ -166,7 +166,7 @@ public class HaywireEffect
             hasParts = body?.AllParts != null;
         }
 
-        if (hasParts)
+        if (hasParts && Victim?.RaceProps.body.AllParts != null)
         {
             potentials.AddRange(Victim.RaceProps.body.AllParts);
         }

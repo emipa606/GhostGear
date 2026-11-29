@@ -44,11 +44,11 @@ public class GGCaltrops : Filth
                 continue;
             }
 
-            if ((thing as Pawn).RaceProps.IsMechanoid)
+            if ((thing as Pawn)!.RaceProps.IsMechanoid)
             {
                 DoCaltropBurst(thing as Pawn, "ME", this);
             }
-            else if ((thing as Pawn).RaceProps.FleshType.defName == "Insectoid")
+            else if ((thing as Pawn)?.RaceProps.FleshType.defName == "Insectoid")
             {
                 DoCaltropBurst(thing as Pawn, "IF", this);
             }

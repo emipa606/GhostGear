@@ -115,6 +115,11 @@ public static class GhostGearUtility
             return false;
         }
 
+        if (pawn?.apparel.WornApparel == null)
+        {
+            return false;
+        }
+
         foreach (var item in pawn.apparel.WornApparel)
         {
             if (item is not GhostGearApparel || !GhostGearList().Contains(item.def.defName))
@@ -154,7 +159,7 @@ public static class GhostGearUtility
             var apparel = pawn2.apparel;
             var num = apparel != null ? new int?(apparel.WornApparelCount) : null;
             var num2 = 0;
-            hasApparel = (num.GetValueOrDefault() > num2) & (num != null);
+            hasApparel = num.GetValueOrDefault() > num2 && num != null;
         }
 
         if (!hasApparel)
@@ -258,15 +263,15 @@ public static class GhostGearUtility
         pawn.jobs?.jobQueue.EnqueueFirst(confusedJob);
     }
 
-    private static Job GetConfusedJob(Thing thing, bool isHiveMind, Thing ghost, out JobDef ConfusionFleeJobDef,
-        out JobDef ConfusionWaitJobDef)
+    private static Job GetConfusedJob(Thing thing, bool isHiveMind, Thing ghost, out JobDef confusionFleeJobDef,
+        out JobDef confusionWaitJobDef)
     {
         var minTicks = 120;
         var maxTicks = 240;
         var flee = false;
         var confusionFleeCell = thing.Position;
-        ConfusionFleeJobDef = DefDatabase<JobDef>.GetNamed("GGFleeConfused");
-        ConfusionWaitJobDef = DefDatabase<JobDef>.GetNamed("GGWaitConfused");
+        confusionFleeJobDef = DefDatabase<JobDef>.GetNamed("GGFleeConfused");
+        confusionWaitJobDef = DefDatabase<JobDef>.GetNamed("GGWaitConfused");
         bool hasJob;
         if (thing is not Pawn pawn)
         {
@@ -278,7 +283,7 @@ public static class GhostGearUtility
             hasJob = jobs?.curJob != null;
         }
 
-        if (hasJob && IsConfusionJob(((Pawn)thing).CurJob.def, ConfusionFleeJobDef, ConfusionWaitJobDef))
+        if (hasJob && IsConfusionJob(((Pawn)thing).CurJob.def, confusionFleeJobDef, confusionWaitJobDef))
         {
             return null;
         }
@@ -295,7 +300,7 @@ public static class GhostGearUtility
         }
 
         if (hasJobQueue && ((Pawn)thing).jobs.jobQueue.Count > 0 &&
-            IsConfusionJob(((Pawn)thing).jobs.jobQueue.Peek().job.def, ConfusionFleeJobDef, ConfusionWaitJobDef))
+            IsConfusionJob(((Pawn)thing).jobs.jobQueue.Peek().job.def, confusionFleeJobDef, confusionWaitJobDef))
         {
             return null;
         }
@@ -303,22 +308,22 @@ public static class GhostGearUtility
         JobDef ConfusionJobDef;
         if (isHiveMind)
         {
-            ConfusionJobDef = ConfusionWaitJobDef;
+            ConfusionJobDef = confusionWaitJobDef;
         }
         else if (HaywireUtility.Rnd100() > 33)
         {
-            ConfusionJobDef = ConfusionWaitJobDef;
+            ConfusionJobDef = confusionWaitJobDef;
         }
         else
         {
-            ConfusionJobDef = ConfusionFleeJobDef;
+            ConfusionJobDef = confusionFleeJobDef;
             minTicks *= 4;
             maxTicks *= 5;
             flee = true;
             if (!RCellFinder.TryFindDirectFleeDestination(ghost.Position, 10f, thing as Pawn, out var result))
             {
                 flee = false;
-                ConfusionJobDef = ConfusionWaitJobDef;
+                ConfusionJobDef = confusionWaitJobDef;
             }
             else
             {

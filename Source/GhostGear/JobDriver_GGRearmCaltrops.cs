@@ -53,8 +53,8 @@ public class JobDriver_GGRearmCaltrops : JobDriver
                     return;
                 }
 
-                var CaltropsHave = (GhostGear as GhostGearApparel).CaltropsUses;
-                var CaltropsMax = (GhostGear as GhostGearApparel).CaltropsMax;
+                var CaltropsHave = (GhostGear as GhostGearApparel)!.CaltropsUses;
+                var CaltropsMax = (GhostGear as GhostGearApparel)!.CaltropsMax;
 
                 if (CaltropsMax - CaltropsHave <= 0)
                 {
@@ -74,7 +74,7 @@ public class JobDriver_GGRearmCaltrops : JobDriver
                     : "Caltrops Pod";
                 if (TargetThingA.stackCount > CaltropsMax - CaltropsHave)
                 {
-                    (GhostGear as GhostGearApparel).CaltropsUses = CaltropsMax;
+                    (GhostGear as GhostGearApparel)?.CaltropsUses = CaltropsMax;
                     TargetThingA.stackCount -= CaltropsMax - CaltropsHave;
                     if (Controller.Settings.ShowAutoRearmMsg)
                     {
@@ -86,7 +86,7 @@ public class JobDriver_GGRearmCaltrops : JobDriver
                     return;
                 }
 
-                (GhostGear as GhostGearApparel).CaltropsUses = CaltropsHave + TargetThingA.stackCount;
+                (GhostGear as GhostGearApparel)?.CaltropsUses = CaltropsHave + TargetThingA.stackCount;
                 if (Controller.Settings.ShowAutoRearmMsg)
                 {
                     Messages.Message(

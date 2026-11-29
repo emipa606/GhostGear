@@ -26,7 +26,7 @@ public class HaywireData : ThingComp
         }
 
         HaywireTicks--;
-        if ((HaywireTicks + pawn.thingIDNumber) % 120 != 0)
+        if ((HaywireTicks + pawn.thingIDNumber) % CheckTicks != 0)
         {
             return;
         }
@@ -38,7 +38,7 @@ public class HaywireData : ThingComp
         }
 
         HaywireEffect.MakeHaywireOverlay(pawn);
-        HaywireUtility.TryStartHaywireJob(pawn, 120);
+        HaywireUtility.TryStartHaywireJob(pawn, CheckTicks);
     }
 
     private static bool IsValidForHaywire(Pawn pawn)

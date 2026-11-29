@@ -6,4 +6,77 @@
     <BuildType Name="Release" />
   </Configurations>
   <Project Path="GhostGear/GhostGear.csproj" />
+  <Folder Name="/XML/Languages/English/Keyed/">
+    <File Path="../Languages/English/Keyed/GGLanguageData.xml" />
+  </Folder>
+  <Folder Name="/XML/1.7/Defs/ThoughtDefs/">
+    <File Path="../1.7/Defs/ThoughtDefs/Defs_Thoughts_Ghosting.xml" />
+  </Folder>
+  <Folder Name="/XML/1.7/Defs/ThingDefs/Resources/">
+    <File Path="../1.7/Defs/ThingDefs/Resources/Defs_GGHWMechanites.xml" />
+    <File Path="../1.7/Defs/ThingDefs/Resources/Defs_Hexane.xml" />
+    <File Path="../1.7/Defs/ThingDefs/Resources/Defs_Nerve_Toxin.xml" />
+  </Folder>
+  <Folder Name="/XML/About/">
+    <File Path="../About/about.xml" />
+  </Folder>
+  <Folder Name="/XML/1.7/Defs/JobDefs/">
+    <File Path="../1.7/Defs/JobDefs/Defs_Ghosting_Jobs.xml" />
+    <File Path="../1.7/Defs/JobDefs/Defs_GrappleHook.xml" />
+    <File Path="../1.7/Defs/JobDefs/Defs_Haywire_Jobs.xml" />
+  </Folder>
+  <Folder Name="/XML/1.7/Defs/Buildings/GhostGearFab/">
+    <File Path="../1.7/Defs/Buildings/GhostGearFab/Defs_GhostGearFab.xml" />
+  </Folder>
+  <Folder Name="/XML/1.7/Defs/ThingDefs/Caltrops/">
+    <File Path="../1.7/Defs/ThingDefs/Caltrops/Defs_Caltrops.xml" />
+  </Folder>
+  <Folder Name="/XML/1.7/Defs/ThingDefs/Armour/">
+    <File Path="../1.7/Defs/ThingDefs/Armour/Defs_Apparel_Armour.xml" />
+  </Folder>
+  <Folder Name="/XML/1.7/Defs/ThingDefs/Lead/">
+    <File Path="../1.7/Defs/ThingDefs/Lead/Defs_Pb.xml" />
+  </Folder>
+  <Folder Name="/XML/1.7/Defs/DamageDefs/">
+    <File Path="../1.7/Defs/DamageDefs/Defs_Damage.xml" />
+  </Folder>
+  <Folder Name="/XML/1.7/Defs/JobDefs/Rearm/">
+    <File Path="../1.7/Defs/JobDefs/Rearm/Defs_AutoRearm.xml" />
+  </Folder>
+  <Folder Name="/XML/1.7/Patches/">
+    <File Path="../1.7/Patches/Patch_Camo.xml" />
+    <File Path="../1.7/Patches/Patch_DO_GGDrugs.xml" />
+    <File Path="../1.7/Patches/Patch_Industrialisation.xml" />
+    <File Path="../1.7/Patches/Patch_Rimatomics.xml" />
+    <File Path="../1.7/Patches/Patch_RimPlas.xml" />
+    <File Path="../1.7/Patches/Patches_Fermenter.xml" />
+    <File Path="../1.7/Patches/Patches_LTS_Ammo.xml" />
+    <File Path="../1.7/Patches/Patches_VFE_PRD.xml" />
+  </Folder>
+  <Folder Name="/XML/1.7/Defs/ThingDefs/Drugs/">
+    <File Path="../1.7/Defs/ThingDefs/Drugs/Defs_AntiNerveToxin.xml" />
+  </Folder>
+  <Folder Name="/XML/1.7/Defs/SoundDefs/">
+    <File Path="../1.7/Defs/SoundDefs/Defs_GGear_Sounds.xml" />
+  </Folder>
+  <Folder Name="/XML/1.7/Defs/ThingDefs/Haywire/">
+    <File Path="../1.7/Defs/ThingDefs/Haywire/Defs_Haywire.xml" />
+  </Folder>
+  <Folder Name="/XML/1.7/Defs/Research/">
+    <File Path="../1.7/Defs/Research/Defs_Research_GG.xml" />
+  </Folder>
+  <Folder Name="/XML/1.7/Defs/ThingDefs/">
+    <File Path="../1.7/Defs/ThingDefs/Defs_Generic.xml" />
+  </Folder>
+  <Folder Name="/XML/1.7/Defs/Buildings/Natural_Lead/">
+    <File Path="../1.7/Defs/Buildings/Natural_Lead/Defs_Natural_lead.xml" />
+  </Folder>
+  <Folder Name="/XML/1.7/Defs/Hediffs/">
+    <File Path="../1.7/Defs/Hediffs/Defs_Neuro_Toxin.xml" />
+  </Folder>
+  <Folder Name="/XML/1.7/Defs/ThingDefs/Weapons/">
+    <File Path="../1.7/Defs/ThingDefs/Weapons/Defs_Weapons_Guns.xml" />
+    <File Path="../1.7/Defs/ThingDefs/Weapons/Defs_Weapons_Melee.xml" />
+    <File Path="../1.7/Defs/ThingDefs/Weapons/Defs_Weapons_Throwing.xml" />
+  </Folder>
 </Solution>

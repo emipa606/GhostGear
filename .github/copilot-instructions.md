@@ -1,42 +1,86 @@
-# GitHub Copilot Instructions for the RimWorld GhostGear Mod
+# GitHub Copilot Instructions for Ghost Gear (Continued)
 
-## Mod Overview and Purpose
-
-The GhostGear mod for RimWorld extends the gameplay mechanics by introducing innovative apparel and utility systems, aiming to enhance player strategies and combat experiences. This includes the integration of gear such as grappling hooks, caltrops, and specialized shields.
+Welcome to the Ghost Gear (Continued) mod! This mod brings you ultra-tech shielded armor with unique "ghosting" capabilities, defensive proximity bursts, caltrops pods, grappling hooks, and high-tech rail weapons using neurotoxins and shuriken ammunition. It also includes haywire tech that is effective against mechanoids. Ghost Gear is provided as an expansion mod for RimPlas, making use of the advanced material options provided.
 
 ## Key Features and Systems
 
-- **GhostGear Apparel:** Advanced apparel with special properties that can absorb damage and offer additional tactical options.
-- **Grapple Hook Mechanic:** Gives pawns the ability to quickly navigate through the map using grappling hooks.
-- **Caltrops Deployment:** Strategic placement of caltrops for area denial and damage dealing to enemy pawns.
-- **PelShield:** A robust shielding system that can automatically repair under certain conditions, offering enhanced defense mechanisms.
+### Armor and Weapons
+- **Ghosting Capabilities**: Armor that allows the wearer to become invisible.
+- **Defensive Proximity Burst**: A defensive mechanism that creates an explosion when enemies get too close.
+- **Caltrops Pods**: Pods that deploy caltrops to hinder enemy movement.
+- **Grappling Hook**: A tool that allows the wearer to grapple and move around.
+- **High-Tech Rail Weapons**: Weapons that use neurotoxins and shuriken ammunition.
+
+### Haywire Tech
+- Effective against mechanoids.
+
+### Compatibility
+- Compatible with various other mods such as Camouflage and Stealth, Diseases Overhauled, Industrialisation, Medical Supplements, Rimatomics, Tactical Charge Gear, Utility Supplements, and VFE - Production.
+
+### Multiplayer Support
+- Native support for multiplayer.
 
 ## Coding Patterns and Conventions
 
-- **Naming Conventions:** We use the PascalCase style for class names and camelCase for method names. Each class is prefixed with `GG` (GhostGear) or `HW` (Haywire) to signify its module.
-- **Class Inheritance:** Most systems and mechanics extend from existing RimWorld classes. For example, `JobDriver_GGGrappleHook` extends `JobDriver_Wait` for time-based actions.
-- **Encapsulation:** Methods are generally private unless they need to interact across classes or with RimWorld's systems.
+- **Modular Design**: The mod is designed in a modular manner, allowing for easy extension and maintenance.
+- **Harmony Patching**: Utilizes Harmony patching for hooking into existing game code without modifying it.
+- **XML Integration**: Heavy use of XML files for defining game elements such as armor, weapons, research projects, and other in-game items.
 
 ## XML Integration
 
-- **LoadDef XMLs:** Integration with XML files is crucial for defining new items, jobs, and behaviors. Ensure XML files define compatible ThingDefs and WorkGiverDefs for each new mechanic.
-
-*Note: Several XML files are currently experiencing parsing issues. Please review and validate these XML files for correct syntax and structure.*
+- **Def Files**: XML files are used to define game elements such as armor, weapons, research projects, and other in-game items. These files are located in the `Defs` directory.
+- **Example Def File**: `Defs_Natural_lead.xml` defines natural lead resources, while `Defs_GhostGearFab.xml` defines the Ghost Gear fabrication bench.
 
 ## Harmony Patching
 
-Harmony patches are extensively used to modify the base game functionality without directly altering the original code. Key patches include:
-
-- **CanWearTogether_GGPostPatch:** Modifies apparel compatibility logic to incorporate GhostGear items.
-- **CheckPreAbsorbDamage_PostPatch:** Intercepts the damage absorption process to inject custom behavior.
-- **Notify_DamageApplied_PostPatch:** Used to trigger specific actions or events when damage is applied to a character or item.
+- **Postfix Patches**: Commonly used to add functionality to existing methods without modifying them directly.
+- **Prefix Patches**: Used when you need to modify the input parameters or perform actions before the original method is executed.
+- **Example Patch**: `Apparel_CheckPreAbsorbDamage.cs` contains a postfix patch for the `CheckPreAbsorbDamage` method in the `Apparel` class.
 
 ## Suggestions for Copilot
 
-1. **Code Completion:** Use Copilot to generate boilerplate code for new job drivers or apparel items by providing descriptive comments on their intended functions.
-2. **XML Helpers:** Leverage Copilot to craft XML snippet completions, ensuring all required tags and properties are present for new definitions.
-3. **Patch Generation:** Copilot can assist in quickly drafting Harmony patches by suggesting method signatures and match components when base game methods need adjusting.
-4. **Error Handling:** Implement comprehensive try-catch blocks in Copilot suggestions to manage potential runtime errors effectively, especially when interacting with game data.
-5. **Method Documentation:** Encourage Copilot to autogenerate XML documentation comments for newly implemented methods to enhance readability and maintenance.
+- **Generate XML Definitions**: Help generate XML files for new armor, weapons, or other in-game items.
+- **Harmony Patches**: Assist in creating Harmony patches for hooking into existing game methods.
+- **Modular Code**: Suggest best practices for writing modular and maintainable code.
+- **Compatibility Checks**: Help ensure compatibility with other mods by identifying potential conflicts and suggesting solutions.
 
-By adhering to these guidelines, you can effectively harness GitHub Copilot to streamline the development process for the GhostGear RimWorld mod, ensuring robust and feature-rich gameplay enhancements.
+## Contributing
+
+- **Reporting Issues**: Please report issues using the Discord channel for error reporting.
+- **Submitting Solutions**: If you have a solution for a problem, please post it to the GitHub repository.
+- **Mod Sorting**: Use RimSort to sort your mods for better compatibility and performance.
+
+## Credits
+
+- **Oskar Potocki**: Power armor and weaponry artwork.
+- **Mod Author**: pelador
+
+## License
+
+- **CC BY-NC-SA 4.0**: This mod is licensed under the Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International License.
+
+We hope you enjoy using Ghost Gear (Continued) and that GitHub Copilot helps you with your modding endeavors!
+
+## Project Solution Guidelines
+- Relevant mod XML files are included as Solution Items under the solution folder named XML, these can be read and modified from within the solution.
+- Use these in-solution XML files as the primary files for reference and modification.
+- The `.github/copilot-instructions.md` file is included in the solution under the `.github` solution folder, so it should be read/modified from within the solution instead of using paths outside the solution. Update this file once only, as it and the parent-path solution reference point to the same file in this workspace.
+- When making functional changes in this mod, ensure the documented features stay in sync with implementation; use the in-solution `.github` copy as the primary file.
+- In the solution is also a project called Assembly-CSharp, containing a read-only version of the decompiled game source, for reference and debugging purposes.
+- For any new documentation, update this copilot-instructions.md file rather than creating separate documentation files.
+
+
+## Temporary files
+
+- Do not create temporary files, build output, test artifacts, or Copilot session
+  folders inside the mod root.
+- Store temporary artifacts under `%USERPROFILE%\CopilotTemp\[modname]`.
+- Direct build and test output there as well, without changing project settings.
+- Clean up task-specific temporary artifacts when finished.
+
+## Hard rules (must follow)
+- Do NOT run commands that modify the repo (no git commit, git apply, dotnet format) unless explicitly asked.
+- Prefer minimal reads: read only the smallest code region needed (around the suspicious lines).
+- When mentioning SonarQube issues, automatically use the SonarQube MCP service to fetch and address issues instead of making inferred fixes without querying SonarQube first.
+- When mentioning the rimworld log, automatically use the Rimworld MCP service to fetch the log.
+

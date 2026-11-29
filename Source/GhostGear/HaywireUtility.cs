@@ -57,7 +57,7 @@ public static class HaywireUtility
 
         if (hasJob)
         {
-            pawn.jobs.EndCurrentJob(JobCondition.InterruptForced, false);
+            pawn?.jobs.EndCurrentJob(JobCondition.InterruptForced, false);
         }
 
         bool hasJobQueue;
@@ -73,12 +73,12 @@ public static class HaywireUtility
 
         if (hasJobQueue)
         {
-            var jobs3 = pawn.jobs;
+            var jobs3 = pawn?.jobs;
             var num = jobs3 != null ? new int?(jobs3.jobQueue.Count) : null;
             var num2 = 0;
-            if ((num.GetValueOrDefault() > num2) & (num != null))
+            if (num.GetValueOrDefault() > num2 && num != null)
             {
-                pawn.jobs.ClearQueuedJobs();
+                pawn?.jobs.ClearQueuedJobs();
             }
         }
 
@@ -150,10 +150,7 @@ public static class HaywireUtility
             }
         }
 
-        if (haywireJob != null)
-        {
-            haywireJob.expiryInterval = RndTicks(minTicks, maxTicks);
-        }
+        haywireJob?.expiryInterval = RndTicks(minTicks, maxTicks);
 
         return haywireJob;
     }
